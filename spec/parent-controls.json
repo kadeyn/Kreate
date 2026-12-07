@@ -1,0 +1,21 @@
+{
+  "$comment": "Every parent control, its default and what it does. Defaults are the safest setting. The database (supabase/migrations) and the app read these names.",
+  "consent_statements": [
+    "I am this kid's parent or legal guardian.",
+    "I give permission for Kreate to store my kid's first name, grade, posts, the photos I allow, and the sales they log, only to run the app. No ads, no selling data.",
+    "I will set my kid's privacy controls and check their activity. I can change any setting at any time.",
+    "I accept the Kreate Terms and Privacy Policy for my kid, and I know I can see, copy or delete all of their data at any time."
+  ],
+  "controls": [
+    { "key": "audience", "type": "enum", "options": ["family", "friends", "all"], "default": "family", "label": "Who can see my kid's posts" },
+    { "key": "approve_posts", "type": "bool", "default": true, "label": "Approve posts and idea drops before anyone sees them" },
+    { "key": "photos", "type": "bool", "default": true, "label": "Allow photos in posts" },
+    { "key": "voice", "type": "bool", "default": false, "label": "Allow voice notes" },
+    { "key": "business_feed", "type": "bool", "default": true, "label": "Business feed" },
+    { "key": "mr_kreate", "type": "bool", "default": true, "label": "Mr. Kreate coach" },
+    { "key": "sales_tracker", "type": "bool", "default": true, "label": "Sales tracker" },
+    { "key": "quiet_hours", "type": "bool", "default": true, "label": "Quiet hours 9 PM to 7 AM" },
+    { "key": "daily_limit_minutes", "type": "int", "options": [0, 30, 60, 90], "default": 0, "label": "Daily time limit (0 = none)" }
+  ],
+  "parent_rights": ["view_all_data", "export_all_data", "delete_kid_data", "revoke_consent_and_erase"]
+}

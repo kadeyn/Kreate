@@ -1,0 +1,63 @@
+{
+  "$comment": "Single source of truth for what Kreate is. Change this file first, then the docs and code that depend on it.",
+  "name": "Kreate",
+  "tagline": "Kids helping kids figure out how to make their first dollar.",
+  "audience": {
+    "min_age": 14,
+    "max_age": 18,
+    "account_owner": "parent",
+    "why_parent_owned": "A parent or guardian creates the account, gives consent and controls settings. See docs/legal.md."
+  },
+  "mission": "Show kids that figuring out problems is entrepreneurship, without making it feel like school.",
+  "post_format": {
+    "fields": [
+      { "key": "situation", "label": "My situation", "max_chars": 120, "required": true },
+      { "key": "did", "label": "What I did", "max_chars": 120, "required": true },
+      { "key": "happened", "label": "What happened", "max_chars": 120, "required_unless_kind": "struggle" }
+    ],
+    "photo": "optional, raw, parent can turn off",
+    "kinds": [
+      { "key": "spark", "label": "Win" },
+      { "key": "struggle", "label": "Figuring it out" },
+      { "key": "pivot", "label": "Pivot" }
+    ],
+    "rule": "The format is the moderation. No free-text comments on kid posts."
+  },
+  "kid_feed": {
+    "comments": false,
+    "sparks": false,
+    "reactions": [
+      { "key": "keep_going", "emoji": "🔥", "label": "Keep going" },
+      { "key": "idea", "emoji": "💡", "label": "This gave me an idea" },
+      { "key": "respect", "emoji": "👊", "label": "Respect" }
+    ]
+  },
+  "business_feed": {
+    "format": "Full-screen vertical day-in-the-life videos, 30 to 60 seconds",
+    "sparks": true,
+    "spark_prompt": "This sparked me because...",
+    "idea_drops": { "prompt": "In my area I could do this by...", "max_chars": 140, "voice_max_seconds": 10 },
+    "revenue": { "model": "monthly subscription per local business", "price_range_usd": [49, 99] }
+  },
+  "journey": {
+    "private": true,
+    "dreams": ["right_now", "in_1_year", "by_18"],
+    "milestones": ["joined", "grade_passed", "first_post", "first_dollar", "first_idea_saved", "first_pivot", "three_customers", "first_100"],
+    "progress_bar_moves_on": ["money_earned", "milestones", "grade_passed", "time_passing"]
+  },
+  "onboarding_questions": [
+    { "key": "grade", "options": ["6th", "7th", "8th", "9th", "10th", "11th", "12th"] },
+    { "key": "experience", "options": ["has_customers", "tried_not_yet", "just_starting"] },
+    { "key": "first_100", "options": ["save", "buy", "invest", "unsure"] }
+  ],
+  "mr_kreate": {
+    "role": "Guide avatar who lives in the corner. Cool older brother tone. Asks questions back, saves ideas, celebrates milestones.",
+    "v1": "scripted",
+    "later": "AI coach with memory of the kid's journey"
+  },
+  "check_ins": [
+    "You just started {grade} grade. Big year. What are you building?",
+    "It's been a year since you joined Kreate. Look how far you've come.",
+    "Summer's here. More time to hustle. What's the move?"
+  ]
+}
